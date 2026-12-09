@@ -1,11 +1,12 @@
 import gymnasium as gym
 import numpy as np
 import torch
+from rl import Rollout,Agent_PPO
 
 
 def training_GymEnv(
     env,
-    agent,
+    agent:Agent_PPO,
     total_steps=1_000_000,
     rollout_length=128,
     options=None,
@@ -102,9 +103,11 @@ def training_GymEnv(
                     group["lr"] = lr0 * frac
 
             # Rollout buffers: time-major, shape (T, N, ...)
-            S, A, R, LP, V, D, DN = (
-                [], [], [], [], [], [], []
-            )
+            # S, A, R, LP, V, D, DN = (
+            #     [], [], [], [], [], [], []
+            # )
+            #new change:
+            rollout = Rollout()
 
             for _ in range(T):
 
@@ -252,13 +255,24 @@ def training_GymEnv(
                 # 4.6 Store transition
                 # -------------------------------------------------
 
-                S.append(obs.copy())
-                A.append(action)
-                R.append(r)
-                LP.append(log_prob)
-                V.append(value)
-                D.append(delta)
-                DN.append(done.copy())
+                # S.append(obs.copy())
+                # A.append(action)
+                # R.append(r)
+                # LP.append(log_prob)
+                # V.append(value)
+                # D.append(delta)
+                # DN.append(done.copy())
+
+                # new changes
+                rollout.add(
+                    state=obs,
+                    action=action,
+                    reward=r,
+                    log_prob=log_prob,
+                    value=value,
+                    done= done,
+                    delta=delta,
+                )
 
                 obs = next_obs
 
@@ -268,15 +282,15 @@ def training_GymEnv(
 
             steps_done += N * T
 
-            rollout = {
-                "states_visited": np.stack(S),
-                "actions_taken": torch.stack(A),
-                "rewards": torch.stack(R),
-                "log_probs_old": torch.stack(LP),
-                "values_visited": torch.stack(V),
-                "deltas": torch.stack(D),
-                "dones": np.stack(DN),
-            }
+            # rollout = {
+            #     "states_visited": np.stack(S),
+            #     "actions_taken": torch.stack(A),
+            #     "rewards": torch.stack(R),
+            #     "log_probs_old": torch.stack(LP),
+            #     "values_visited": torch.stack(V),
+            #     "deltas": torch.stack(D),
+            #     "dones": np.stack(DN),
+            # }
 
             loss = agent.learn(rollout)
             update_count += 1

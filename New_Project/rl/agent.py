@@ -2,6 +2,7 @@
 import torch
 from rl.policy import Policy,Policy_PPO
 from rl.ppo import LearningStrategy, PPO
+from rl import Rollout
 
 
 class Agent:
@@ -45,11 +46,11 @@ class Agent_PPO(Agent):
         return self.policy.select_action(state)
 
 
-    def learn(self, rollout):
+    def learn(self, rollout:Rollout):
         loss = self.strategy.update(self.policy, rollout)
 
         self.memory.append({
-            "rollout_size": int(rollout["deltas"].numel()),
+            "rollout_size": rollout.size,
             "loss": float(loss),
         })
 

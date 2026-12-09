@@ -176,19 +176,39 @@ class PPO(LearningStrategy):
     def _update_common(self, policy, rollout, continuous: bool):
         device = next(policy.net.parameters()).device
 
-        # ----- Convert rollout to tensors -----
+        
+        # ----- Convert rollout data to tensors -----
+
         states = torch.as_tensor(
             rollout["states_visited"],
             dtype=torch.float32,
             device=device,
         )
 
-        actions = rollout["actions_taken"].to(device)
+        actions = torch.as_tensor(
+            rollout["actions_taken"],
+            device=device,
+        )
+
         actions = actions.float() if continuous else actions.long()
 
-        lp_old = rollout["log_probs_old"].to(device).detach()
-        values = rollout["values_visited"].to(device).detach()
-        deltas = rollout["deltas"].to(device)
+        lp_old = torch.as_tensor(
+            rollout["log_probs_old"],
+            dtype=torch.float32,
+            device=device,
+        ).detach()
+
+        values = torch.as_tensor(
+            rollout["values_visited"],
+            dtype=torch.float32,
+            device=device,
+        ).detach()
+
+        deltas = torch.as_tensor(
+            rollout["deltas"],
+            dtype=torch.float32,
+            device=device,
+        )
 
         dones = torch.as_tensor(
             rollout["dones"],
