@@ -7,7 +7,7 @@ import torch
 
 import random 
 
-from rl.PPO import ActorCritic,Policy_PPO ,PPO,Agent_PPO
+from rl import ActorCritic,Policy_PPO ,PPO,Agent_PPO
 
 from rl_reward_fns import reward_func_Human_Stand_v3
 

@@ -107,6 +107,7 @@ def training_GymEnv(
             #     [], [], [], [], [], [], []
             # )
             #new change:
+            #Initialize Rollour
             rollout = Rollout()
 
             for _ in range(T):
@@ -264,6 +265,7 @@ def training_GymEnv(
                 # DN.append(done.copy())
 
                 # new changes
+                # Store transition
                 rollout.add(
                     state=obs,
                     action=action,
