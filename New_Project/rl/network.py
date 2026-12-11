@@ -3,6 +3,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from rl import NetworkConfig
+
 # ── BRICK 1: reusable block (your Block, kept exactly) ──────────────────
 class Block(nn.Module):
     """A reusable residual-style chunk: linear → norm → activation"""
