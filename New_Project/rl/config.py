@@ -43,7 +43,8 @@ config = RLConfig(
     network=NetworkConfig(
         n_features=4,
         action_dim=2,
-        action_mode="continuous"
+        action_mode="continuous",
+        hidden_dim=128
     ),
 
     ppo=PPOConfig(
