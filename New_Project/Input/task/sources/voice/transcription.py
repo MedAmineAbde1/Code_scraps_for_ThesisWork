@@ -10,7 +10,7 @@ VOICE_DIR = Path(__file__).resolve().parent
 INPUT_DIR = VOICE_DIR.parent.parent 
 
 
-audio_file = VOICE_DIR / "recording.wav"
+audio_file = VOICE_DIR /"recordings"/ "recording.wav"
 output_file = INPUT_DIR / "task.txt"
 
 #models
