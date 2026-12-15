@@ -1,4 +1,4 @@
-# make a simple fn to collect the implemented ppo data from agent gym
+# simple function to collect the implemented ppo data from agent gym
 
 from rl.AgentGym import ppo
 from rl import TrainingConfig
