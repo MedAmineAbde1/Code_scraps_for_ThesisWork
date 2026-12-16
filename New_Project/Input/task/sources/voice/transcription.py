@@ -54,7 +54,7 @@ text = " ".join(segment.text for segment in segments)
 meta_data = f"""==================================================
 TRANSCRIPTION METADATA
 ==================================================
-Source: voice
+Source: voice-transcription
 Language: {info.language}
 Language probability: {info.language_probability:.2f}
 

@@ -1,10 +1,5 @@
 # collect live voice input
-#
-# Terminal 1:
-# whisper_live_server --port 9090 --backend faster_whisper
-#
-# Terminal 2:
-# python live.py
+
 from pathlib import Path
 from whisper_live.client import TranscriptionClient
 from datetime import datetime
@@ -25,14 +20,25 @@ from datetime import datetime
 
 
 client = TranscriptionClient(
-    "localhost", # otherwose the ip addresse of the maschine
+    "localhost", # otherwise the ip addresse of the maschine
     9090, # the number of port could be anything otherwise
     model= "base", # is the same otherwise 
     use_vad= True,
     save_output_recording= True,
-    output_recording_filename= str(RECORDING_FILE)
-    #output_transcription_path= str(TRANSCRIPTION_FILE) # optional kein muss 
+    output_recording_filename= str(RECORDING_FILE),
+    output_transcription_path= str(TRANSCRIPTION_FILE) # optional kein muss 
 )
+
+meta_data = f"""==================================================
+TRANSCRIPTION METADATA
+==================================================
+Source: voice-live recording
+
+==================================================
+TRANSCRIPTION
+==================================================
+
+"""
 
 try:
     print("Listening... Press CTRL+C to stop.")
@@ -40,6 +46,7 @@ try:
 
     if transcript:
         with open(Task_file, "w", encoding="utf-8") as file:
+            transcript = meta_data + transcript
             file.write(transcript)
 
         print(f"Transcript saved to: {Task_file}")
